@@ -165,7 +165,7 @@ export default function Dashboard() {
           Registro público · Emendas parlamentares
         </p>
         <h1 className="mt-2 font-display text-3xl font-medium text-rio-deep md:text-4xl">
-          43 municípios do interior de Pernambuco
+          Emendas | Interior de Pernambuco
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-ink/70 md:text-base">
           Recursos empenhados via emenda parlamentar, 2023–2026. Origem (parlamentar/comissão),
