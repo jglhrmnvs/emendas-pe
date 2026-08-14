@@ -51,7 +51,35 @@ function normalizarEstadual(l) {
     valorEmpenhado: l.vemp ?? 0,
     valorPago: l.vpago ?? 0,
     confianca: l.conf,
+    fontes: l.f || [],
+    ploa: l.ploa || null,
   };
+}
+
+// Mesma lógica de construção de links do projeto original hermesalvesbr/emendas.
+// Federal tem página de detalhe por código; estadual não tem página individual --
+// aponta para o painel/dataset de origem e, quando disponível, a proposição na ALEPE.
+const URLS_FONTE_ESTADUAL = {
+  ckan: "https://dados.pe.gov.br/dataset/emendasparlamentaresestaduais",
+  painelAtual: "https://transparencia.pe.gov.br/gestao-estadual/emendas-parlamentares/emendas-parlamentares-estaduais/painel-emendas-parlamentares-estaduais/",
+  painelHistorico: "https://transparencia.pe.gov.br/painel-historico-de-emendas-parlamentares-estaduais/",
+};
+
+function linksFonte(l, fonte) {
+  if (fonte === "federal") {
+    if (!l.codigo) return [];
+    return [["Portal da Transparência", `https://portaldatransparencia.gov.br/emendas/detalhe?codigoEmenda=${encodeURIComponent(l.codigo)}`]];
+  }
+  const links = [];
+  if ((l.fontes || []).includes("ckan")) links.push(["Dataset CKAN", URLS_FONTE_ESTADUAL.ckan]);
+  if ((l.fontes || []).includes("pentaho")) {
+    links.push(["Painel ALEPE", l.ano >= 2026 ? URLS_FONTE_ESTADUAL.painelAtual : URLS_FONTE_ESTADUAL.painelHistorico]);
+  }
+  if (l.ploa) {
+    const [numero, ano] = l.ploa.split("/");
+    links.push([`PLOA ${l.ploa}`, `https://proposicoes.alepe.pe.gov.br/proposicoes/detalhes?tipo=projeto&numero=${encodeURIComponent(numero)}&ano=${encodeURIComponent(ano)}`]);
+  }
+  return links;
 }
 
 export default function Dashboard() {
@@ -313,7 +341,7 @@ export default function Dashboard() {
               <p className="font-mono text-xs text-ink/50">{filtradas.length.toLocaleString("pt-BR")} registro(s)</p>
             </div>
             <div className="overflow-x-auto rounded border border-line">
-              <table className="w-full min-w-[900px] text-left text-sm">
+              <table className="w-full min-w-[1050px] text-left text-sm">
                 <thead>
                   <tr className="border-b border-line bg-rio-deep text-paper">
                     <th className="px-3 py-2 font-medium">Código</th>
@@ -324,26 +352,41 @@ export default function Dashboard() {
                     <th className="px-3 py-2 text-right font-medium">Empenhado</th>
                     <th className="px-3 py-2 text-right font-medium">Pago</th>
                     {fonte === "estadual" && <th className="px-3 py-2 font-medium">Confiança</th>}
+                    <th className="px-3 py-2 font-medium">Fonte</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {linhasPagina.map((l, i) => (
-                    <tr key={`${l.codigo}-${i}`} className="border-b border-line/60 odd:bg-black/[0.02]">
-                      <td className="px-3 py-2 font-mono text-xs">{l.codigo}</td>
-                      <td className="px-3 py-2 font-mono text-xs">{l.ano ?? "—"}</td>
-                      <td className="px-3 py-2">{l.tipo}</td>
-                      <td className="px-3 py-2">{l.autor}</td>
-                      <td className="px-3 py-2">{l.municipio}</td>
-                      <td className="px-3 py-2 text-right font-mono text-xs">{formatarMoeda(l.valorEmpenhado)}</td>
-                      <td className="px-3 py-2 text-right font-mono text-xs">{formatarMoeda(l.valorPago)}</td>
-                      {fonte === "estadual" && (
-                        <td className="px-3 py-2 text-xs capitalize">{l.confianca || "—"}</td>
-                      )}
-                    </tr>
-                  ))}
+                  {linhasPagina.map((l, i) => {
+                    const links = linksFonte(l, fonte);
+                    return (
+                      <tr key={`${l.codigo}-${i}`} className="border-b border-line/60 odd:bg-black/[0.02]">
+                        <td className="px-3 py-2 font-mono text-xs">{l.codigo}</td>
+                        <td className="px-3 py-2 font-mono text-xs">{l.ano ?? "—"}</td>
+                        <td className="px-3 py-2">{l.tipo}</td>
+                        <td className="px-3 py-2">{l.autor}</td>
+                        <td className="px-3 py-2">{l.municipio}</td>
+                        <td className="px-3 py-2 text-right font-mono text-xs">{formatarMoeda(l.valorEmpenhado)}</td>
+                        <td className="px-3 py-2 text-right font-mono text-xs">{formatarMoeda(l.valorPago)}</td>
+                        {fonte === "estadual" && (
+                          <td className="px-3 py-2 text-xs capitalize">{l.confianca || "—"}</td>
+                        )}
+                        <td className="px-3 py-2 text-xs">
+                          {links.length === 0 && "—"}
+                          {links.map(([rotulo, url], idx) => (
+                            <span key={url}>
+                              {idx > 0 && " · "}
+                              <a href={url} target="_blank" rel="noreferrer" className="text-rio underline decoration-dotted hover:text-rio-deep">
+                                {rotulo}
+                              </a>
+                            </span>
+                          ))}
+                        </td>
+                      </tr>
+                    );
+                  })}
                   {linhasPagina.length === 0 && (
                     <tr>
-                      <td colSpan={fonte === "estadual" ? 8 : 7} className="px-3 py-8 text-center text-ink/50">
+                      <td colSpan={fonte === "estadual" ? 9 : 8} className="px-3 py-8 text-center text-ink/50">
                         Nenhum registro encontrado para os filtros selecionados.
                       </td>
                     </tr>
