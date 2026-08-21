@@ -190,10 +190,10 @@ export default function Dashboard() {
     <main className="min-h-screen bg-paper text-ink">
       <header className="border-b border-line px-6 py-8 md:px-12">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-rio">
-          Registro público · Emendas parlamentares
+          Registro de Emendas
         </p>
         <h1 className="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-ink md:text-4xl">
-          43 municípios do interior de Pernambuco
+          Emendas — Interior de Pernambuco
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-ink/70 md:text-base">
           Recursos empenhados via emenda parlamentar, 2023–2026. Origem (parlamentar/comissão),
