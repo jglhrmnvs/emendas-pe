@@ -4,24 +4,24 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        paper: "#F2EEE4",
-        ink: "#22271F",
+        paper: "#FFFFFF",
+        ink: "#1A1A1A",
         rio: {
-          DEFAULT: "#1C4D57",
-          deep: "#123640",
-          light: "#3E7986",
+          DEFAULT: "#FF6A13",
+          deep: "#D9560A",
+          light: "#FF8A42",
         },
         argila: {
-          DEFAULT: "#B87B3F",
-          light: "#D9A468",
-          dark: "#8C5A28",
+          DEFAULT: "#1A1A1A",
+          light: "#3D3D3D",
+          dark: "#000000",
         },
-        sertao: "#6B7A5E",
-        line: "#D8D1BF",
+        sertao: "#FF6A13",
+        line: "#E5E5E5",
       },
       fontFamily: {
-        display: ["Fraunces", "Georgia", "serif"],
-        body: ["'IBM Plex Sans'", "system-ui", "sans-serif"],
+        display: ["Archivo", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
+        body: ["Inter", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
         mono: ["'IBM Plex Mono'", "monospace"],
       },
     },

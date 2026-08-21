@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -9,26 +9,26 @@ html {
 }
 
 body {
-  background-color: #F2EEE4;
-  color: #22271F;
+  background-color: #FFFFFF;
+  color: #1A1A1A;
 }
 
 ::selection {
-  background-color: #D9A468;
-  color: #123640;
+  background-color: #FF6A13;
+  color: #FFFFFF;
 }
 
 :focus-visible {
-  outline: 2px solid #1C4D57;
+  outline: 2px solid #FF6A13;
   outline-offset: 2px;
 }
 
-/* trilha discreta atrás do gráfico-assinatura, evocando curso d'água */
+/* trilha discreta atrás do gráfico-assinatura */
 .river-track {
   background-image: repeating-linear-gradient(
     90deg,
-    rgba(28, 77, 87, 0.08) 0px,
-    rgba(28, 77, 87, 0.08) 1px,
+    rgba(255, 106, 19, 0.08) 0px,
+    rgba(255, 106, 19, 0.08) 1px,
     transparent 1px,
     transparent 64px
   );

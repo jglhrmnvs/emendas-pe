@@ -19,8 +19,8 @@ const MUNICIPIOS_ORDEM = [
 ];
 
 const PALETA_SERIE = [
-  "#1C4D57", "#B87B3F", "#6B7A5E", "#3E7986", "#8C5A28",
-  "#4A6B4C", "#D9A468", "#123640", "#9C8557",
+  "#FF6A13", "#1A1A1A", "#FF9A5C", "#4D4D4D", "#D9560A",
+  "#808080", "#FFB985", "#000000", "#FF8A42",
 ];
 
 function formatarMoeda(valor) {
@@ -192,8 +192,8 @@ export default function Dashboard() {
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-rio">
           Registro público · Emendas parlamentares
         </p>
-        <h1 className="mt-2 font-display text-3xl font-medium text-rio-deep md:text-4xl">
-          Emendas | Interior de Pernambuco
+        <h1 className="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-ink md:text-4xl">
+          43 municípios do interior de Pernambuco
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-ink/70 md:text-base">
           Recursos empenhados via emenda parlamentar, 2023–2026. Origem (parlamentar/comissão),
@@ -299,15 +299,15 @@ export default function Dashboard() {
           </section>
 
           <section className="border-b border-line px-6 py-8 md:px-12">
-            <h2 className="font-display text-lg text-rio-deep">Fluxo de recursos por ano</h2>
+            <h2 className="font-display text-lg font-bold uppercase tracking-tight text-ink">Fluxo de recursos por ano</h2>
             <p className="mb-4 text-xs text-ink/50">Valor empenhado por município ao longo dos exercícios.</p>
             <div className="river-track h-72 w-full md:h-80">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={dadosFluxo.dados} margin={{ left: 8, right: 16, top: 8, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#D8D1BF" vertical={false} />
-                  <XAxis dataKey="ano" stroke="#22271F" fontSize={12} tickLine={false} />
-                  <YAxis stroke="#22271F" fontSize={11} tickLine={false} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} width={48} />
-                  <Tooltip formatter={(v) => formatarMoeda(v)} contentStyle={{ borderRadius: 4, border: "1px solid #D8D1BF", fontSize: 12 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" vertical={false} />
+                  <XAxis dataKey="ano" stroke="#1A1A1A" fontSize={12} tickLine={false} />
+                  <YAxis stroke="#1A1A1A" fontSize={11} tickLine={false} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} width={48} />
+                  <Tooltip formatter={(v) => formatarMoeda(v)} contentStyle={{ borderRadius: 4, border: "1px solid #E5E5E5", fontSize: 12 }} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
                   {dadosFluxo.series.map((s, i) => (
                     <Area key={s} type="monotone" dataKey={s} stackId="1" stroke={PALETA_SERIE[i % PALETA_SERIE.length]} fill={PALETA_SERIE[i % PALETA_SERIE.length]} fillOpacity={0.55} />
@@ -318,17 +318,17 @@ export default function Dashboard() {
           </section>
 
           <section className="border-b border-line px-6 py-8 md:px-12">
-            <h2 className="font-display text-lg text-rio-deep">Ranking por município</h2>
+            <h2 className="font-display text-lg font-bold uppercase tracking-tight text-ink">Ranking por município</h2>
             <p className="mb-4 text-xs text-ink/50">Valor total empenhado no período filtrado.</p>
             <div className="w-full" style={{ height: Math.max(280, dadosRanking.length * 28) }}>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={dadosRanking} layout="vertical" margin={{ left: 24, right: 24 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#D8D1BF" horizontal={false} />
-                  <XAxis type="number" tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} stroke="#22271F" fontSize={11} />
-                  <YAxis type="category" dataKey="municipio" width={170} stroke="#22271F" fontSize={12} tickLine={false} />
-                  <Tooltip formatter={(v) => formatarMoeda(v)} contentStyle={{ borderRadius: 4, border: "1px solid #D8D1BF", fontSize: 12 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" horizontal={false} />
+                  <XAxis type="number" tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} stroke="#1A1A1A" fontSize={11} />
+                  <YAxis type="category" dataKey="municipio" width={170} stroke="#1A1A1A" fontSize={12} tickLine={false} />
+                  <Tooltip formatter={(v) => formatarMoeda(v)} contentStyle={{ borderRadius: 4, border: "1px solid #E5E5E5", fontSize: 12 }} />
                   <Bar dataKey="valor" radius={[0, 3, 3, 0]}>
-                    {dadosRanking.map((_, i) => <Cell key={i} fill={i === 0 ? "#B87B3F" : "#1C4D57"} />)}
+                    {dadosRanking.map((_, i) => <Cell key={i} fill={i === 0 ? "#FF6A13" : "#1A1A1A"} />)}
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
@@ -337,7 +337,7 @@ export default function Dashboard() {
 
           <section className="px-6 py-8 md:px-12">
             <div className="mb-4 flex items-baseline justify-between">
-              <h2 className="font-display text-lg text-rio-deep">Registro de emendas</h2>
+              <h2 className="font-display text-lg font-bold uppercase tracking-tight text-ink">Registro de emendas</h2>
               <p className="font-mono text-xs text-ink/50">{filtradas.length.toLocaleString("pt-BR")} registro(s)</p>
             </div>
             <div className="overflow-x-auto rounded border border-line">
@@ -426,7 +426,7 @@ function CardResumo({ rotulo, valor }) {
   return (
     <div className="bg-paper px-6 py-6">
       <p className="font-mono text-xs uppercase tracking-wider text-ink/50">{rotulo}</p>
-      <p className="mt-1 font-display text-2xl text-rio-deep">{valor}</p>
+      <p className="mt-1 font-display text-2xl font-extrabold text-rio">{valor}</p>
     </div>
   );
 }
